@@ -12,7 +12,7 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.32%2B-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io)
 [![Anthropic](https://img.shields.io/badge/Claude-Haiku%204.5-D97757?style=flat-square)](https://www.anthropic.com)
 [![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black)](https://duckdb.org)
-[![Tests](https://img.shields.io/badge/tests-75%20passing-brightgreen?style=flat-square)](./tests)
+[![Tests](https://img.shields.io/badge/tests-80%20passing-brightgreen?style=flat-square)](./tests)
 [![Coverage](https://img.shields.io/badge/coverage-90%25-brightgreen?style=flat-square)](./tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg?style=flat-square)](https://github.com/psf/black)
@@ -105,7 +105,7 @@ As escolhas de leitura executiva — funil de recorrência em escala log (a base
 | Coeficiente de Gini | 0,48 (concentração moderada) |
 | Pareto observado | Top 20% dos clientes gera 54% da receita |
 | Silhouette score (K=4) | 0,369 (separação aceitável) |
-| Cobertura de testes | 75/75 passando · 90% |
+| Cobertura de testes | 80/80 passando · 90% |
 
 ### Segmentos identificados
 
@@ -149,7 +149,7 @@ Operacionalizado em lote (`score_review_risk.py`) → tabela de **risco por esta
 │  → clustering (KMeans) → CLV → export              │
 │                                                    │
 │  Orquestrado por pipeline/run_pipeline.py          │
-│  Validado por 75 testes pytest                     │
+│  Validado por 80 testes pytest                     │
 └────────┬───────────────────────────────────────────┘
          │
          ▼
@@ -185,7 +185,7 @@ Operacionalizado em lote (`score_review_risk.py`) → tabela de **risco por esta
 |---|---|
 | Análise e modelagem | Python 3.13, pandas 2.2, NumPy, scikit-learn 1.6, joblib, PyYAML |
 | Modelos preditivos | scikit-learn (RandomForest, HistGradientBoosting, LogisticRegression), imbalanced-learn (SMOTE) |
-| Qualidade | pytest 8.3 (75 testes), ruff, black |
+| Qualidade | pytest 8.3 (80 testes), ruff, black |
 | Visualização | Power BI (PBIR/TMDL), DAX, Deneb (Vega-Lite), HTML Content visual (AppSource) |
 | Agente conversacional | Streamlit 1.32+, Anthropic SDK 0.40+, Claude Haiku 4.5, DuckDB 1.0+, PyArrow 14+ |
 | Hospedagem | Streamlit Community Cloud (free tier), Power BI Service |
@@ -281,7 +281,7 @@ rfm-olist-intelligence/
 │   ├── clustering.py               Pipeline KMeans, serialização, elbow
 │   └── export.py                   Exportação tipada para Power BI
 │
-├── tests/                          75 testes pytest (9 módulos)
+├── tests/                          80 testes pytest (10 módulos)
 │
 ├── pipeline/
 │   ├── run_pipeline.py             Orquestrador RFM end-to-end
@@ -327,10 +327,10 @@ rfm-olist-intelligence/
 
 ## Qualidade e CI
 
-O pipeline que alimenta o dashboard é coberto por **75 testes pytest** (~90% de cobertura), executados a cada push via GitHub Actions: unitários para os cálculos (Gini, Lorenz, RFM), invariantes de domínio, regras de negócio da segmentação e contrato de formato dos exports para o Power BI (separador, decimal e encoding BR). Destaque para `test_robust_to_id_permutation`, que garante nomes de cluster derivados do perfil R/F/M — e não dos IDs aleatórios do KMeans — mantendo os rótulos estáveis entre re-treinos.
+O pipeline que alimenta o dashboard é coberto por **80 testes pytest** (~90% de cobertura), executados a cada push via GitHub Actions: unitários para os cálculos (Gini, Lorenz, RFM), invariantes de domínio, regras de negócio da segmentação e contrato de formato dos exports para o Power BI (separador, decimal e encoding BR). Destaque para `test_robust_to_id_permutation`, que garante nomes de cluster derivados do perfil R/F/M — e não dos IDs aleatórios do KMeans — mantendo os rótulos estáveis entre re-treinos.
 
 ```bash
-pytest tests/ -v   # 75 passed
+pytest tests/ -v   # 80 passed
 ```
 
 ---

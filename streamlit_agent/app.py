@@ -17,6 +17,7 @@ import streamlit as st
 
 # Local
 from agent.claude_client import build_client, chat_stream
+from agent.formatting import escape_dollars
 from agent.tools import get_connection
 
 logging.basicConfig(
@@ -373,7 +374,7 @@ if not st.session_state.greeted and api_ready:
 for msg in st.session_state.messages:
     avatar = AGENT_AVATAR if msg["role"] == "assistant" else USER_AVATAR
     with st.chat_message(msg["role"], avatar=avatar):
-        st.markdown(msg["content"])
+        st.markdown(escape_dollars(msg["content"]))
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Quick actions
@@ -435,12 +436,12 @@ if api_ready and st.session_state.messages and st.session_state.messages[-1]["ro
             for chunk in gen:
                 if first_chunk:
                     full = chunk
-                    placeholder.markdown(full + " ▌")
+                    placeholder.markdown(escape_dollars(full) + " ▌")
                     first_chunk = False
                 else:
                     full += chunk
-                    placeholder.markdown(full + " ▌")
-            placeholder.markdown(full)
+                    placeholder.markdown(escape_dollars(full) + " ▌")
+            placeholder.markdown(escape_dollars(full))
             elapsed = time.time() - t0
 
             # Acumula uso na sessão
